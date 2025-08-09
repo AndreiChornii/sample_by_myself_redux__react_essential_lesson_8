@@ -4,7 +4,11 @@ import {
   increment,
   decrement,
   reload,
-  addValue
+  addValue,
+  subValue,
+  mulValue,
+  divValue,
+  squareValue
 } from './store/counterSlice.js';
 
 import './App.css';
@@ -25,8 +29,33 @@ function App() {
   }
 
   function add(){
-    const val = Number(value);
-    dispatch(addValue(isNaN(val) ? 0 : val));
+    const rez = getNumOrZero(value);
+    dispatch(addValue(rez));
+  }
+
+  function sub(){
+    const rez = getNumOrZero(value);
+    dispatch(subValue(rez));
+  }
+
+  function mul(){
+    const rez = getNumOrZero(value);
+    dispatch(mulValue(rez));
+  }
+
+  function div(){
+    const rez = getNumOrZero(value);
+    dispatch(divValue(rez));
+  }
+
+  function square(){
+    const rez = getNumOrZero(value);
+    dispatch(squareValue(rez));
+  }
+
+  function getNumOrZero(str){
+    const val = Number(str);
+    return isNaN(val) ? 0 : val;
   }
 
 
@@ -44,7 +73,21 @@ function App() {
       <div>
         <input type="text" value={value} 
         onChange={el => setValue(el.target.value)} />
+      </div>
+      <div>
         <button onClick={add}>PLUS VALUE</button>
+      </div>
+      <div>
+        <button onClick={sub}>MINUS VALUE</button>
+      </div>
+      <div>
+        <button onClick={mul}>MUL VALUE</button>
+      </div>
+      <div>
+        <button onClick={div}>DIV VALUE</button>
+      </div>
+      <div>
+        <button onClick={square}>SQUARE VALUE</button>
       </div>
     </div>
   );
