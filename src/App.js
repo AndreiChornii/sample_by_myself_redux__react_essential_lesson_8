@@ -1,5 +1,6 @@
 import { useSelector, useDispatch } from "react-redux";
 import { useState } from "react";
+import { v4 as uuidv4 } from 'uuid';
 import {
   increment,
   decrement,
@@ -10,12 +11,17 @@ import {
   divValue,
   squareValue
 } from './store/counterSlice.js';
+import {
+  addNote,
+  clearNotes
+} from './store/notesSlice.js';
 
 import './App.css';
 
 function App() {
 
   const count = useSelector((state) => state.counterValue.count);
+  const notes = useSelector((state) => state.noteValues.notes);
   const dispatch = useDispatch();
 
   const [value, setValue] = useState(0);
@@ -53,6 +59,10 @@ function App() {
     dispatch(squareValue(rez));
   }
 
+  function addString(){
+    dispatch(addNote(value));
+  }
+
   function getNumOrZero(str){
     const val = Number(str);
     return isNaN(val) ? 0 : val;
@@ -88,6 +98,17 @@ function App() {
       </div>
       <div>
         <button onClick={square}>SQUARE VALUE</button>
+      </div>
+      <div>
+        <button onClick={addString}>ADD STRING</button>
+      </div>
+      <div>
+        <button onClick={() => {dispatch(clearNotes())}}>CLEAR STRINGS</button>
+      </div>
+      <div>
+        <ul>
+          {notes.map(note => <li key={uuidv4()}>{note}</li>)}
+        </ul>  
       </div>
     </div>
   );
